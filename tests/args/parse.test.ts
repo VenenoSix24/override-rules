@@ -52,14 +52,8 @@ describe("buildFeatureFlags", () => {
 
 	it("非法 adblock 回退为默认值", () => {
 		assert.equal(buildFeatureFlags({ adblock: "9" }).adblockSource, ARG_DEFAULTS.adblockSource);
-		assert.equal(
-			buildFeatureFlags({ adblock: "-1" }).adblockSource,
-			ARG_DEFAULTS.adblockSource
-		);
-		assert.equal(
-			buildFeatureFlags({ adblock: "abc" }).adblockSource,
-			ARG_DEFAULTS.adblockSource
-		);
+		assert.equal(buildFeatureFlags({ adblock: "-1" }).adblockSource, ARG_DEFAULTS.adblockSource);
+		assert.equal(buildFeatureFlags({ adblock: "abc" }).adblockSource, ARG_DEFAULTS.adblockSource);
 	});
 
 	it("解析 ForceUDP 的合法取值", () => {

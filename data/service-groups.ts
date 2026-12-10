@@ -91,11 +91,7 @@ export const serviceGroups: ServiceGroupDef[] = [
 			const groupedCountries = ctx.nodes.regionLayout.groupedCountries;
 			return groupedCountries.includes(COUNTRY_KEYS.taiwan) &&
 				groupedCountries.includes(COUNTRY_KEYS.hongKong)
-				? [
-						"DIRECT",
-						countryGroupName(COUNTRY_KEYS.taiwan),
-						countryGroupName(COUNTRY_KEYS.hongKong),
-					]
+				? ["DIRECT", countryGroupName(COUNTRY_KEYS.taiwan), countryGroupName(COUNTRY_KEYS.hongKong)]
 				: ctx.lists.defaultProxiesDirect;
 		},
 	},
@@ -158,11 +154,7 @@ export const serviceGroups: ServiceGroupDef[] = [
 		icon: ICONS.truthSocial,
 		proxies: (ctx) =>
 			ctx.nodes.regionLayout.groupedCountries.includes(COUNTRY_KEYS.unitedStates)
-				? [
-						countryGroupName(COUNTRY_KEYS.unitedStates),
-						PROXY_GROUPS.SELECT,
-						PROXY_GROUPS.MANUAL,
-					]
+				? [countryGroupName(COUNTRY_KEYS.unitedStates), PROXY_GROUPS.SELECT, PROXY_GROUPS.MANUAL]
 				: ctx.lists.defaultProxies,
 	},
 	{

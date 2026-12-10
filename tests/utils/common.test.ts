@@ -33,12 +33,7 @@ describe("parseNumber", () => {
 
 describe("buildList", () => {
 	it("展平嵌套数组并过滤假值", () => {
-		assert.deepEqual(buildList("a", ["b", "c"], false, null, undefined, "d"), [
-			"a",
-			"b",
-			"c",
-			"d",
-		]);
+		assert.deepEqual(buildList("a", ["b", "c"], false, null, undefined, "d"), ["a", "b", "c", "d"]);
 	});
 });
 

@@ -88,9 +88,7 @@ function excludeTailscale(nodes: ProxyNode[]): ProxyNode[] {
  */
 export function analyzeNodes(nodes: ProxyNode[], threshold: number): NodeAnalysis {
 	// 上游配置未经校验；无名称或空名称的节点无法通过 Mihomo 启动检查，统一在此丢弃。
-	const validNodes = nodes.filter(
-		(node) => typeof node.name === "string" && node.name.length > 0
-	);
+	const validNodes = nodes.filter((node) => typeof node.name === "string" && node.name.length > 0);
 	const { landingNodes, nonLandingNodes } = splitByLanding(validNodes);
 	// 只要出现落地节点就启用落地相关代理组；全落地时非落地候选自然为空。
 	const landing = landingNodes.length > 0;

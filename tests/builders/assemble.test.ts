@@ -93,11 +93,7 @@ describe("assembleConfig", () => {
 
 		// 服务组也直接使用展平节点，不再引用「选择代理」。
 		assert.deepEqual(group(result, PROXY_GROUPS.GOOGLE)?.proxies, ["NodeA", "NodeB", "DIRECT"]);
-		assert.deepEqual(group(result, PROXY_GROUPS.FINANCE)?.proxies, [
-			"DIRECT",
-			"NodeA",
-			"NodeB",
-		]);
+		assert.deepEqual(group(result, PROXY_GROUPS.FINANCE)?.proxies, ["DIRECT", "NodeA", "NodeB"]);
 		// 没有低倍率组时，静态资源组保持正常顺序。
 		assert.deepEqual(group(result, PROXY_GROUPS.STATIC_RESOURCES)?.proxies, [
 			"NodeA",
@@ -179,16 +175,10 @@ describe("assembleConfig", () => {
 
 		assert.deepEqual(group(result, PROXY_GROUPS.LANDING)?.proxies, ["落地A"]);
 		assert.deepEqual(group(result, PROXY_GROUPS.FRONT_PROXY)?.proxies, ["DIRECT"]);
-		assert.deepEqual(group(result, PROXY_GROUPS.SELECT)?.proxies, [
-			PROXY_GROUPS.LANDING,
-			"DIRECT",
-		]);
+		assert.deepEqual(group(result, PROXY_GROUPS.SELECT)?.proxies, [PROXY_GROUPS.LANDING, "DIRECT"]);
 		assert.deepEqual(group(result, PROXY_GROUPS.FALLBACK)?.proxies, [PROXY_GROUPS.LANDING]);
 		assert.equal(group(result, PROXY_GROUPS.MANUAL), undefined);
-		assert.deepEqual(group(result, PROXY_GROUPS.GOOGLE)?.proxies, [
-			PROXY_GROUPS.LANDING,
-			"DIRECT",
-		]);
+		assert.deepEqual(group(result, PROXY_GROUPS.GOOGLE)?.proxies, [PROXY_GROUPS.LANDING, "DIRECT"]);
 		assert.deepEqual(group(result, PROXY_GROUPS.FINANCE)?.proxies, [
 			"DIRECT",
 			PROXY_GROUPS.LANDING,
@@ -231,16 +221,8 @@ describe("assembleConfig", () => {
 		const allGroupNames = (result["proxy-groups"] ?? []).map((item) => item.name);
 
 		assert.ok(!allGroupNames.includes("台湾节点"));
-		assert.deepEqual(group(result, PROXY_GROUPS.BAHAMUT)?.proxies, [
-			"台湾01",
-			"台湾02",
-			"DIRECT",
-		]);
-		assert.deepEqual(group(result, PROXY_GROUPS.BILIBILI)?.proxies, [
-			"DIRECT",
-			"台湾01",
-			"台湾02",
-		]);
+		assert.deepEqual(group(result, PROXY_GROUPS.BAHAMUT)?.proxies, ["台湾01", "台湾02", "DIRECT"]);
+		assert.deepEqual(group(result, PROXY_GROUPS.BILIBILI)?.proxies, ["DIRECT", "台湾01", "台湾02"]);
 	});
 
 	it("只有美国时 Truth Social 不引用未生成的地区组", () => {

@@ -127,8 +127,7 @@ export const countriesMeta: Record<string, CountryMeta> = {
 		icon: `${QURE}/Argentina.png`,
 	},
 	芬兰: {
-		pattern:
-			"芬兰|赫尔辛基|\\b(?:FI|fi)(?:[-_ ]?\\d+(?:[-_ ]?[A-Za-z]{2,})?)?\\b|Finland|HEL|🇫🇮",
+		pattern: "芬兰|赫尔辛基|\\b(?:FI|fi)(?:[-_ ]?\\d+(?:[-_ ]?[A-Za-z]{2,})?)?\\b|Finland|HEL|🇫🇮",
 		icon: `${QURE}/Finland.png`,
 	},
 	埃及: {

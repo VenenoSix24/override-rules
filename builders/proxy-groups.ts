@@ -106,9 +106,7 @@ function buildRegionGroups(ctx: GroupBuildContext): Array<ProxyGroup | null> {
 					: {
 							"include-all": true as const,
 							filter: LOW_COST_NODE_MATCHER.pattern,
-							...(tailscaleExcludeFilter
-								? { "exclude-filter": tailscaleExcludeFilter }
-								: {}),
+							...(tailscaleExcludeFilter ? { "exclude-filter": tailscaleExcludeFilter } : {}),
 						},
 			})
 		: null;

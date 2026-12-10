@@ -15,10 +15,7 @@ describe("getActiveCountryNames", () => {
 	});
 
 	it("按 weight 排序，未配置 weight 的排末尾", () => {
-		const result = getActiveCountryNames(
-			{ 澳大利亚: nodes(2), 香港: nodes(2), 美国: nodes(2) },
-			1
-		);
+		const result = getActiveCountryNames({ 澳大利亚: nodes(2), 香港: nodes(2), 美国: nodes(2) }, 1);
 		assert.deepEqual(result, ["香港", "美国", "澳大利亚"]);
 	});
 

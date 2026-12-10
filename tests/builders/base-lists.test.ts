@@ -139,11 +139,7 @@ describe("buildBaseLists", () => {
 			"DIRECT",
 		]);
 		assert.deepEqual(lists.defaultFallback, [PROXY_GROUPS.LANDING]);
-		assert.deepEqual(lists.defaultProxies, [
-			PROXY_GROUPS.LANDING,
-			PROXY_GROUPS.LOW_COST,
-			"DIRECT",
-		]);
+		assert.deepEqual(lists.defaultProxies, [PROXY_GROUPS.LANDING, PROXY_GROUPS.LOW_COST, "DIRECT"]);
 		assert.deepEqual(lists.defaultProxiesDirect, [
 			"DIRECT",
 			PROXY_GROUPS.LANDING,

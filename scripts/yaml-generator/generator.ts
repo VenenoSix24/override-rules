@@ -137,9 +137,7 @@ function fileNameFromArgs(args: ComboArgs): string {
 
 async function cleanupLegacyYamlFiles(): Promise<void> {
 	const flagPatterns = FLAGS.map((flag) => `${flag}-\\d`);
-	const currentPattern = new RegExp(
-		`^config_gt-\\d_adblock-\\d_${flagPatterns.join("_")}\\.yaml$`
-	);
+	const currentPattern = new RegExp(`^config_gt-\\d_adblock-\\d_${flagPatterns.join("_")}\\.yaml$`);
 
 	for (const fileName of await readdir(OUTPUT_DIR)) {
 		if (!/^config_.*\.yaml$/.test(fileName)) {

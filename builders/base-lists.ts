@@ -155,11 +155,7 @@ function buildGroupedBaseLists({
 			PROXY_GROUPS.MANUAL
 		),
 		defaultFallback,
-		frontProxySelector: buildList(
-			suffixedCountryNames,
-			"DIRECT",
-			!regexFilter && frontProxyNames
-		),
+		frontProxySelector: buildList(suffixedCountryNames, "DIRECT", !regexFilter && frontProxyNames),
 	};
 }
 

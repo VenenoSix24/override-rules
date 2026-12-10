@@ -44,10 +44,7 @@ export default [
 			...js.configs.recommended.rules,
 
 			// 允许未使用变量以 _ 开头
-			"no-unused-vars": [
-				"warn",
-				{ argsIgnorePattern: "^_", caughtErrorsIgnorePattern: "^_" },
-			],
+			"no-unused-vars": ["warn", { argsIgnorePattern: "^_", caughtErrorsIgnorePattern: "^_" }],
 			// 禁止 console（Node.js 工具脚本中可保留）
 			"no-console": "off",
 			// 统一使用 === 而非 ==

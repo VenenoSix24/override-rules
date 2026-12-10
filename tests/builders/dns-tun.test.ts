@@ -48,11 +48,7 @@ describe("buildDns", () => {
 				"enhanced-mode": "redir-host",
 				nameserver: [],
 				fallback: [],
-				"proxy-server-nameserver": [
-					"223.5.5.5",
-					"223.5.5.5",
-					"https://dns.example/dns-query",
-				],
+				"proxy-server-nameserver": ["223.5.5.5", "223.5.5.5", "https://dns.example/dns-query"],
 			},
 		});
 

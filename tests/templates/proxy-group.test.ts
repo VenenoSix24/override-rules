@@ -120,13 +120,7 @@ describe("固定结构代理组", () => {
 	it("selectAllGroup 可附加 exclude-filter", () => {
 		const group = selectAllGroup("n", "i", "^(?:Tailscale出口)$");
 
-		assert.deepEqual(Object.keys(group), [
-			"name",
-			"icon",
-			"type",
-			"include-all",
-			"exclude-filter",
-		]);
+		assert.deepEqual(Object.keys(group), ["name", "icon", "type", "include-all", "exclude-filter"]);
 		assert.equal(group["exclude-filter"], "^(?:Tailscale出口)$");
 	});
 
